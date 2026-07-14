@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Huy sẽ yêu ai?</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f5f5f5;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+}
+
+.container{
+    text-align:center;
+}
+
+h1{
+    margin-bottom:30px;
+}
+
+button{
+    padding:12px 25px;
+    font-size:18px;
+    margin:10px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    color:white;
+    transition:0.2s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+#ha{
+    background:#ff69b4;
+}
+
+#mun{
+    background:#4CAF50;
+}
+
+#result{
+    margin-top:25px;
+    font-size:26px;
+    font-weight:bold;
+    color:#333;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Huy sẽ yêu ai?</h1>
+
+    <button id="ha" onclick="chon('Hà Phương')">Hà Phương</button>
+    <button id="mun" onclick="chon('Mun')">Mun</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function beep() {
+    const audio = new (window.AudioContext || window.webkitAudioContext)();
+    const oscillator = audio.createOscillator();
+    const gain = audio.createGain();
+
+    oscillator.connect(gain);
+    gain.connect(audio.destination);
+
+    oscillator.type = "sine";
+    oscillator.frequency.value = 900;
+
+    oscillator.start();
+
+    gain.gain.setValueAtTime(0.2, audio.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + 0.2);
+
+    oscillator.stop(audio.currentTime + 0.2);
+}
+
+function chon(ten){
+    beep();
+    document.getElementById("result").innerHTML = "✔ " + ten;
+}
+</script>
+
+</body>
+</html>
